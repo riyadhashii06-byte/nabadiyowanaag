@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nabad Iyo Wanaag | Youth-Led Nonprofit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Nabad Iyo Wanaag is a youth-led nonprofit empowering orphans, vulnerable families, and communities through relief, education, and peacebuilding."
+  />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --primary: #1f4fa8;      /* deep blue */
+      --primary-light: #3267cf;
+      --accent: #f4b000;       /* gold */
+      --bg: #f5f7fb;
+      --text: #111827;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --radius-lg: 1.5rem;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 247, 251, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #dbeafe 35%, #1f4fa8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--primary));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 0.55rem 1.3rem;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease,
+        color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--white);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.6);
+      border-color: rgba(148, 163, 184, 0.7);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(148, 163, 184, 0.4);
+    }
+
+    /* Mobile nav */
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: none;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.75rem 0 1.25rem;
+      }
+
+      .mobile-menu a {
+        font-size: 0.9rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .mobile-menu a:hover {
+        color: var(--primary);
+      }
+
+      .mobile-menu .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .mobile-menu.open {
+        display: flex;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 3.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 4.5rem 0 4rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-tag span {
+      display: inline-flex;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 2.6rem;
+      }
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, var(--accent), #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-subtitle-som {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+      font-style: italic;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    /* Hero card */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, #ffffff, #e0edff);
+      box-shadow: var(--shadow-soft);
+      padding: 1.35rem 1.35rem 1.15rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .hero-card {
+        padding: 1.6rem 1.6rem 1.35rem;
+      }
+    }
+
+    .hero-card-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+    }
+
+    .hero-pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(255, 255, 255, 0.8);
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat-box {
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0.75rem 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .hero-stat-box strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 0.1rem;
+      color: var(--primary);
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f9fafb;
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-card-badge span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.75rem 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 3.3rem 0;
+      }
+    }
+
+    .section-header {
+      margin-bottom: 1.7rem;
+      text-align: left;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      color: var(--primary-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    /* About / Mission */
+    .two-column {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    @media (min-width: 900px) {
+      .two-column {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 10px 28px rgba(148, 163, 184, 0.26);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 0.6rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .list li::before {
+      content: "•";
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    /* Programs */
+    .grid-3 {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .program-card {
+      background: var(--white);
+      border-radius: 1.3rem;
+      padding: 1.15rem 1.2rem;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 24px rgba(148, 163, 184, 0.2);
+      font-size: 0.86rem;
+    }
+
+    .program-tag {
+      display: inline-flex;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.06);
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .program-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .program-meta {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Impact */
+    .impact-strip {
+      background: linear-gradient(135deg, var(--primary), #172554);
+      border-radius: 1.6rem;
+      padding: 1.2rem 1.3rem;
+      color: #e5e7eb;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 900px) {
+      .impact-strip {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+        align-items: center;
+      }
+    }
+
+    .impact-strip h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .impact-strip p {
+      font-size: 0.88rem;
+      color: #cbd5f5;
+    }
+
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .impact-stat {
+      padding: 0.55rem 0.65rem;
+      border-radius: 1rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .impact-stat strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    /* Get Involved */
+    .cta-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 900px) {
+      .cta-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .cta-card {
+      background: var(--white);
+      border-radius: 1.3rem;
+      padding: 1.2rem 1.2rem 1.3rem;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 12px 28px rgba(148, 163, 184, 0.3);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .cta-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .cta-chip {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary-light);
+      margin-bottom: 0.1rem;
+      font-weight: 600;
+    }
+
+    .cta-footnote {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 14px 32px rgba(148, 163, 184, 0.32);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .contact-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-info span.label {
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: 0.3rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      background: rgba(255, 255, 255, 0.9);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 1.5px rgba(59, 130, 246, 0.3);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(203, 213, 225, 0.9);
+      padding: 1.4rem 0 1.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <a href="#top" class="logo">
+          <div class="logo-icon">N</div>
+          <div>
+            <div class="logo-text-main">Nabad Iyo Wanaag</div>
+            <div class="logo-text-sub">Youth • Peace • Hope</div>
+          </div>
+        </a>
+
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">
+          ☰
+        </button>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#programs">Programs</a>
+          <a href="#impact">Impact</a>
+          <a href="#get-involved">Get Involved</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-cta">
+          <a href="#get-involved" class="btn btn-outline">Volunteer</a>
+          <a href="#contact" class="btn btn-primary">Donate</a>
+        </div>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="mobile-menu">
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#programs" onclick="closeMenu()">Programs</a>
+        <a href="#impact" onclick="closeMenu()">Impact</a>
+        <a href="#get-involved" onclick="closeMenu()">Get Involved</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+        <a href="#get-involved" class="btn btn-outline" onclick="closeMenu()">Volunteer</a>
+        <a href="#contact" class="btn btn-primary" onclick="closeMenu()">Donate</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span></span>
+            Youth-led nonprofit • Somali diaspora
+          </div>
+          <h1 class="hero-title">
+            Centering <span class="highlight">orphans, vulnerable families, and youth</span> with dignity and hope.
+          </h1>
+          <p class="hero-subtitle">
+            Nabad Iyo Wanaag (Peace & Goodness) is a youth-led organization working across Minnesota, Somalia
+            and the Somali diaspora to support orphans, feed families, and build a future beyond tribalism and conflict.
+          </p>
+          <p class="hero-subtitle-som">
+            Nabad Iyo Wanaag waa urur dhalinyaro hoggaaminayaan oo u taagan daryeelka agoonta,
+            qoysaska nugul, iyo dhisidda bulsho nabad iyo wanaag ku dhisan.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#get-involved" class="btn btn-primary">Join the movement</a>
+            <a href="#about" class="btn btn-outline">Learn more</a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>100% youth-led</strong>
+              Transparent & community-driven
+            </div>
+            <div>
+              <strong>2 countries</strong>
+              Minnesota & Somalia (growing globally)
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Nabad Iyo Wanaag snapshot card">
+          <div class="hero-card-label">What we focus on</div>
+          <div class="hero-card-main">
+            <div class="hero-pill-row">
+              <span class="hero-pill">Orphan care & sponsorship</span>
+              <span class="hero-pill">Food & essentials drives</span>
+              <span class="hero-pill">Youth leadership</span>
+              <span class="hero-pill">Anti-tribalism & peace</span>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat-box">
+                <strong>50+</strong>
+                Youth & volunteers engaged
+              </div>
+              <div class="hero-stat-box">
+                <strong>3+</strong>
+                Cities connected across the diaspora
+              </div>
+            </div>
+
+            <p style="font-size:0.86rem;color:var(--muted);margin-top:0.3rem;">
+              We believe real change starts with youth—organized, principled, and united. From bonfire fundraisers to
+              food baskets and orphan support, every event is built on transparency and community trust.
+            </p>
+          </div>
+
+          <div class="hero-card-badge">
+            <span class="dot"></span>
+            Building peace, one family at a time
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Mission -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">About us</div>
+          <h2 class="section-title">Who is Nabad Iyo Wanaag?</h2>
+          <p class="section-subtitle">
+            Nabad Iyo Wanaag is a youth-led nonprofit committed to serving orphans, supporting vulnerable families, and
+            uniting the Somali community around justice, mercy, and peace.
+          </p>
+        </div>
+
+        <div class="two-column">
+          <div class="card">
+            <h3>Our story</h3>
+            <p>
+              We started as a small group of Somali youth who refused to sit and watch hardship become “normal.”
+              We saw families skipping meals, orphans being forgotten, and tribal divisions tearing our people apart.
+              So we decided to build something different: a transparent, accountable, and youth-led movement.
+            </p>
+            <ul class="list">
+              <li>Youth-led board and teams across Minnesota and Somalia.</li>
+              <li>Community-driven decisions with clear communication and reporting.</li>
+              <li>Firm stance against tribalism, corruption, and misuse of donations.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Our mission & vision</h3>
+            <p>
+              Our mission is to support orphans and vulnerable families with dignity while empowering youth to lead
+              with faith, integrity, and courage. Our vision is a generation that chooses peace, unity, and justice
+              over clannism and division.
+            </p>
+            <ul class="list">
+              <li>Provide ongoing support for orphans and children without stable care.</li>
+              <li>Organize food drives and essentials for families in crisis.</li>
+              <li>Raise a generation of youth leaders grounded in values, knowledge, and service.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section id="programs">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Programs</div>
+          <h2 class="section-title">What we work on</h2>
+          <p class="section-subtitle">
+            From emergency relief to youth organizing, our programs are designed to be practical, transparent, and
+            community-led.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="program-card">
+            <div class="program-tag">Relief & Essentials</div>
+            <h3>Food Drives & Family Support</h3>
+            <p>
+              We organize seasonal and emergency food distributions, care packages, and essentials for families
+              experiencing hardship in Somalia and within the diaspora.
+            </p>
+            <p class="program-meta">
+              Example: Ramadan food baskets, back-to-school support, and urgent relief for families in crisis.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-tag">Orphan Care</div>
+            <h3>Orphans & Vulnerable Children</h3>
+            <p>
+              Our long-term goal is to build a sustainable orphan-centered program that provides consistent support,
+              education, and mentorship for children without stable guardians.
+            </p>
+            <p class="program-meta">
+              Current work includes mapping needs, piloting sponsorship models, and partnering with trusted local
+              community leaders.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-tag">Youth & Peace</div>
+            <h3>Youth Leadership & Anti-Tribalism</h3>
+            <p>
+              We host youth events, dialogues, and campaigns that challenge tribalism, normalize unity, and give young
+              people real roles in community decision-making.
+            </p>
+            <p class="program-meta">
+              Bonfire nights, volunteer trainings, online campaigns, and collaborations with other youth groups.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact / Values -->
+    <section id="impact">
+      <div class="container">
+        <div class="impact-strip">
+          <div>
+            <h3>Transparency, trust, and real impact.</h3>
+            <p>
+              We know people are tired of “mystery organizations” and unclear donations.
+              Nabad Iyo Wanaag is committed to clear communication: what we raised, where it went, and who it reached.
+            </p>
+          </div>
+          <div>
+            <div class="impact-stats">
+              <div class="impact-stat">
+                <strong>100%</strong>
+                Youth board & volunteers
+              </div>
+              <div class="impact-stat">
+                <strong>0%</strong>
+                Tolerance for tribalism or favoritism
+              </div>
+              <div class="impact-stat">
+                <strong>Real</strong>
+                Stories, faces, and impact—shared back with the community
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Involved -->
+    <section id="get-involved">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Get involved</div>
+          <h2 class="section-title">Be part of Nabad Iyo Wanaag</h2>
+          <p class="section-subtitle">
+            Whether you’re in Minnesota, Somalia, or anywhere in the world, there is a role for you. You can volunteer,
+            donate, or partner your organization with us.
+          </p>
+        </div>
+
+        <div class="cta-grid">
+          <div class="cta-card">
+            <div>
+              <div class="cta-chip">Volunteer</div>
+              <h3>Join our youth & volunteer team</h3>
+              <p>
+                Help with events, content, logistics, admin, or outreach. You don’t need “experience” — just sincerity,
+                consistency, and a heart for service.
+              </p>
+            </div>
+            <div>
+              <p class="cta-footnote">
+                👉 Fill out the volunteer form (link here) and we’ll follow up with next steps and onboarding.
+              </p>
+              <a href="#contact" class="btn btn-outline">Sign up to volunteer</a>
+            </div>
+          </div>
+
+          <div class="cta-card">
+            <div>
+              <div class="cta-chip">Donate</div>
+              <h3>Support a project or family</h3>
+              <p>
+                Your donation can help fund food drives, family support, and future orphan programs. Every dollar is
+                tracked and reported with care.
+              </p>
+            </div>
+            <div>
+              <p class="cta-footnote">
+                💳 Add your donation link here (e.g., GoFundMe, PayPal, bank, or Islamic charity platform).
+              </p>
+              <a href="#contact" class="btn btn-primary">Contact for donation info</a>
+            </div>
+          </div>
+
+          <div class="cta-card">
+            <div>
+              <div class="cta-chip">Partner</div>
+              <h3>Collaborate with Nabad Iyo Wanaag</h3>
+              <p>
+                We are open to working with masjids, student orgs, nonprofits, and businesses who share our values of
+                transparency, justice, and unity.
+              </p>
+            </div>
+            <div>
+              <p class="cta-footnote">
+                🤝 Reach out to explore joint events, fundraisers, or long-term partnerships.
+              </p>
+              <a href="#contact" class="btn btn-outline">Become a partner</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Connect with us</h2>
+          <p class="section-subtitle">
+            Have a question, want to join, or need more information? Send us a message and someone from our youth team
+            will respond.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Send us a message</h3>
+            <p>
+              Use this form to introduce yourself, ask a question, or tell us how you’d like to support our work.
+              You can also request a call or meeting.
+            </p>
+
+            <!-- Replace action with your email or backend endpoint -->
+            <form action="mailto:example@nabadlyowanaag.org" method="post" enctype="text/plain">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required />
+              </div>
+
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+
+              <div>
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="Volunteering, donation, question..." />
+              </div>
+
+              <div>
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Share a bit about how you’d like to get involved or what you’d like to know."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:0.4rem;">
+                Send message
+              </button>
+            </form>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>Contact details</h3>
+              <div class="contact-info">
+                <div>
+                  <span class="label">Email:</span>
+                  <!-- Replace with real email -->
+                  hello@nabadlyowanaag.org
+                </div>
+                <div>
+                  <span class="label">Instagram:</span>
+                  @nabadlyowanaag
+                </div>
+                <div>
+                  <span class="label">Location:</span>
+                  Minnesota, USA & Somalia (remote / global teams)
+                </div>
+              </div>
+              <p>
+                As a youth-led org, most of our coordination happens online — through group calls, WhatsApp, and
+                volunteer channels. When you reach out, please let us know your city and time zone so we can connect
+                smoothly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Nabad Iyo Wanaag. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#about">About</a>
+        <a href="#get-involved">Join us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu
+    function toggleMenu() {
+      var menu = document.getElementById("mobileMenu");
+      menu.classList.toggle("open");
+    }
+    function closeMenu() {
+      var menu = document.getElementById("mobileMenu");
+      menu.classList.remove("open");
+    }
+  </script>
+</body>
+</html>
